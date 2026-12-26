@@ -2,6 +2,10 @@
 
 Peer skill matching for students. Flask app with a MySQL-compatible database.
 
+**Live site:** [Open SkillSync](https://skillsync-yu30.onrender.com)
+
+> **Note:** The site may take up to a minute to load if it hasn't been used recently. Please wait while it starts up.
+
 ## Put it online for free
 
 You need three free accounts: GitHub (code), TiDB Cloud (database) and Render (website).
