@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Matches | SkillSync{% endblock %}
+{% block head %}<h1>Your matches</h1>{% endblock %}
+{% block content %}
+{% if people %}<ul class="people">{% for p in people %}<li>{{ ui.person(p) }}
+  <div class="actions">
+    <a class="btn" href="mailto:{{ p.emailid }}">Email</a>
+    {% if p.contact %}<a class="btn quiet" href="tel:{{ p.contact }}">Call</a>{% endif %}
+    <form method="post" action="{{ url_for('unmatch', match_id=p.match_id) }}" onsubmit="return confirm('End this match?')">{{ ui.token() }}<button class="btn text" aria-label="Unmatch {{ p.name }}">Unmatch</button></form>
+  </div></li>{% endfor %}</ul>
+{% else %}<p class="empty">No matches yet. <a href="{{ url_for('browse') }}">Find someone to learn with</a></p>{% endif %}
+{% endblock %}

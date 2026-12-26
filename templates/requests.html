@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Requests | SkillSync{% endblock %}
+{% block head %}<h1>Requests</h1>{% endblock %}
+{% block content %}
+<section><h2>Waiting for your answer</h2>
+  {% if requests %}<ul class="people">{% for r in requests %}<li>{{ ui.person(r) }}{{ ui.respond(r) }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty">Nothing to answer. <a href="{{ url_for('browse') }}">Send a request yourself</a></p>{% endif %}</section>
+<section id="sent"><h2>Sent by you</h2>
+  {% if sent %}<ul class="people">{% for r in sent %}<li>{{ ui.person(r) }}<p class="muted actions">Sent {{ r.requested_on.strftime('%d %b %Y') }}</p></li>{% endfor %}</ul>
+  {% else %}<p class="empty">No sent requests waiting.</p>{% endif %}</section>
+{% endblock %}

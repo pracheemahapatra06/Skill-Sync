@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Home | SkillSync{% endblock %}
+{% block head %}
+<h1>Hi, {{ session.name.split()[0] }}</h1>
+<ul class="stats">
+  <li><a href="{{ url_for('requests_page') }}"><b>{{ waiting }}</b> to answer</a></li>
+  <li><a href="{{ url_for('requests_page') }}#sent"><b>{{ stats.sent }}</b> sent, waiting</a></li>
+  <li><a href="{{ url_for('my_matches') }}"><b>{{ stats.matches }}</b> {{ 'match' if stats.matches == 1 else 'matches' }}</a></li>
+</ul>
+{% endblock %}
+{% block content %}
+{% if not stats.courses %}
+<div class="callout">
+  <div><h2>Add the courses you can teach</h2><p>Classmates find you by course, so this is the step that gets you requests.</p></div>
+  <a class="btn" href="{{ url_for('account') }}">Add courses</a>
+</div>
+{% endif %}
+{% if requests %}
+<section><div class="row"><h2>Waiting for your answer</h2><a href="{{ url_for('requests_page') }}">All requests</a></div>
+  <ul class="people">{% for r in requests %}<li>{{ ui.person(r) }}{{ ui.respond(r) }}</li>{% endfor %}</ul></section>
+{% endif %}
+<section><div class="row"><h2>People to learn with</h2><a href="{{ url_for('browse') }}">Browse all</a></div>
+  {% if people %}<ul class="people">{% for p in people %}<li>{{ ui.person(p) }}{{ ui.ask(p) }}</li>{% endfor %}</ul>
+  {% else %}<p class="empty">No one new right now. Invite a classmate to join SkillSync.</p>{% endif %}</section>
+{% endblock %}

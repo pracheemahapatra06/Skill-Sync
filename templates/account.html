@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Account | SkillSync{% endblock %}
+{% block head %}<h1>{{ student.name }}</h1><p>Year {{ student.year }}, {{ student.major }}</p>{% endblock %}
+{% block content %}
+<div class="cols">
+<section><h2>Courses you can teach</h2>
+  {% if student.courses %}<ul class="courses">{% for c in student.courses %}<li><span><b>{{ c.course }}</b> {{ c.course_name or '' }}</span>
+    <form method="post" action="{{ url_for('remove_course_strength') }}">{{ ui.token() }}<input type="hidden" name="course" value="{{ c.course }}"><button class="btn text" aria-label="Remove {{ c.course }}">Remove</button></form></li>{% endfor %}</ul>
+  {% else %}<p class="empty">None yet. Add your first one below.</p>{% endif %}
+  <form method="post" action="{{ url_for('add_course_strength') }}" class="add">{{ ui.token() }}
+    <div><label for="course">Course code</label><input id="course" name="course" list="known" placeholder="CSD317" maxlength="10" autocomplete="off" required></div>
+    <div><label for="course_name">Course name</label><input id="course_name" name="course_name" maxlength="100" autocomplete="off"></div>
+    <button class="btn">Add course</button>
+    <datalist id="known"></datalist>
+  </form></section>
+<section><h2>Your details</h2>
+  <dl>
+    <dt>Student ID</dt><dd>{{ student.snuid }}</dd>
+    <dt>Roll no.</dt><dd>{{ '%010d' % student.rollno if student.rollno is not none else 'Not added' }}</dd>
+    <dt>Email</dt><dd>{{ student.emailid }}</dd>
+    <dt>Phone</dt><dd>{{ student.contact or 'Not added' }}</dd>
+    <dt>Gender</dt><dd>{{ {'M':'Male','F':'Female','O':'Other'}.get(student.gender, 'Not added') }}</dd>
+  </dl>
+  <p class="muted small">Only people you match with can see your email and phone.</p></section>
+</div>
+<script>
+// Suggest courses other students have already added, and fill in the name.
+const code = document.getElementById('course'), title = document.getElementById('course_name'), list = document.getElementById('known');
+let timer;
+code.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const found = await (await fetch('/search_courses?q=' + encodeURIComponent(code.value))).json();
+    list.replaceChildren(...found.map(c => new Option(c.course_name || '', c.course)));
+    const same = found.find(c => c.course === code.value.trim().toUpperCase());
+    if (same) title.value = same.course_name || '';
+  }, 200);
+});
+</script>
+{% endblock %}

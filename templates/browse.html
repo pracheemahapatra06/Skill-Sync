@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Browse | SkillSync{% endblock %}
+{% block head %}
+<h1>Find someone to learn with</h1>
+<form class="search" role="search">
+  <input type="search" name="q" value="{{ search }}" placeholder="Course, name or major" aria-label="Search by course, name or major">
+  <select name="sort" aria-label="Sort by" onchange="this.form.submit()">
+    <option value="major" {% if sort == 'major' %}selected{% endif %}>Your major first</option>
+    <option value="name" {% if sort == 'name' %}selected{% endif %}>Name, A to Z</option>
+  </select>
+  <button class="btn sun">Search</button>
+</form>
+{% endblock %}
+{% block content %}
+{% if people %}<ul class="people">{% for p in people %}<li>{{ ui.person(p) }}{{ ui.ask(p) }}</li>{% endfor %}</ul>
+{% elif search %}<p class="empty">No one matches “{{ search }}”. <a href="{{ url_for('browse') }}">Clear the search</a></p>
+{% else %}<p class="empty">No one new right now. Invite a classmate to join SkillSync.</p>{% endif %}
+{% endblock %}

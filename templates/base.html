@@ -1,0 +1,30 @@
+{% import '_parts.html' as ui with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SkillSync{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body %}{% endblock %}">
+{% if session.user_id and not self.body() %}
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="{{ url_for('dashboard') }}">SkillSync</a>
+    <nav aria-label="Main">
+      {% for end, label in [('dashboard','Home'),('browse','Browse'),('requests_page','Requests'),('my_matches','Matches'),('account','Account')] %}
+      <a href="{{ url_for(end) }}" {% if request.endpoint == end %}aria-current="page"{% endif %}>{{ label }}{% if end == 'requests_page' and waiting %} <span class="count">{{ waiting }}</span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}">{{ ui.token() }}<button class="link">Log out</button></form>
+  </div>
+  <div class="wrap head">{% block head %}{% endblock %}</div>
+</header>
+{% endif %}
+{% macro notes() %}{% for kind, text in get_flashed_messages(with_categories=true) %}<p class="note {{ kind }}" role="status">{{ text }}</p>{% endfor %}{% endmacro %}
+{% block page %}<main class="wrap">{{ notes() }}{% block content %}{% endblock %}</main>{% endblock %}
+</body>
+</html>

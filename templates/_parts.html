@@ -1,0 +1,29 @@
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf() }}">{% endmacro %}
+
+{% macro person(p) %}
+<div class="avatar" aria-hidden="true">{% for w in p.name.split()[:2] %}{{ w[0]|upper }}{% endfor %}</div>
+<div class="who">
+  <h3>{{ p.name }}</h3>
+  <p class="muted">Year {{ p.year }}, {{ p.major }}</p>
+  {% if p.courses %}
+  <ul class="chips" aria-label="Can teach">
+    {% for c in p.courses %}<li><b>{{ c.course }}</b> {{ c.course_name or '' }}</li>{% endfor %}
+  </ul>
+  {% else %}<p class="muted small">No courses listed yet</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro ask(p) %}
+<form method="post" action="{{ url_for('send_request') }}" class="actions">{{ token() }}
+  <input type="hidden" name="receiver_id" value="{{ p.snuid }}">
+  <button class="btn" aria-label="Send request to {{ p.name }}">Send request</button>
+</form>
+{% endmacro %}
+
+{% macro respond(r) %}
+<form method="post" action="{{ url_for('respond_request') }}" class="actions">{{ token() }}
+  <input type="hidden" name="request_id" value="{{ r.request_id }}">
+  <button class="btn" name="action" value="accepted" aria-label="Accept {{ r.name }}">Accept</button>
+  <button class="btn quiet" name="action" value="rejected" aria-label="Decline {{ r.name }}">Decline</button>
+</form>
+{% endmacro %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Create account | SkillSync{% endblock %}
+{% block body %}split{% endblock %}
+{% block page %}
+{% include '_art.html' %}
+<main class="panel">
+  <form method="post" class="form">{{ ui.token() }}
+    <h2>{{ 'Finish your profile' if verified else 'Create your account' }}</h2>
+    {% for kind, text in get_flashed_messages(with_categories=true) %}<p class="note {{ kind }}" role="status">{{ text }}</p>{% endfor %}
+    {% if not verified %}
+    {% if google_on %}<a class="btn quiet wide" href="{{ url_for('google_login') }}">Continue with Google</a>
+    <p class="or">or use a password</p>{% endif %}
+    {% endif %}
+    <div class="two">
+      <div><label for="name">Full name</label>
+        <input id="name" name="name" value="{{ form.name }}" maxlength="50" autocomplete="name" required></div>
+      <div><label for="snuid">Student ID</label>
+        <input id="snuid" name="snuid" value="{{ form.snuid }}" placeholder="AB123" pattern="[A-Za-z]{2}[0-9]{3}" title="2 letters and 3 numbers, like AB123" maxlength="5" required></div>
+    </div>
+    {% if verified %}
+    <p class="signed">Signed in with Google as <b>{{ verified.email }}</b>. <a href="{{ url_for('register', with='password') }}">Not you?</a></p>
+    {% else %}
+    <label for="email">University email</label>
+    <input type="email" id="email" name="email" value="{{ form.email }}" placeholder="you{{ domain }}" maxlength="100" autocomplete="email" required>
+    {% endif %}
+    <div class="two">
+      <div><label for="rollno">Roll number</label>
+        <input id="rollno" name="rollno" value="{{ form.rollno }}" inputmode="numeric" pattern="[0-9]{10}" title="Exactly 10 digits" maxlength="10" placeholder="10 digits" required></div>
+      <div><label for="contact">Phone</label>
+        <input type="tel" id="contact" name="contact" value="{{ form.contact }}" pattern="[0-9]{10}" title="Exactly 10 digits, without +91" maxlength="10" placeholder="10 digits" autocomplete="tel-national" required></div>
+    </div>
+    {% if not verified %}
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" aria-describedby="pwrule" required>
+    <p class="muted small hint" id="pwrule">8 or more characters, with upper and lower case, a number and a symbol.</p>
+    {% endif %}
+    <div class="two">
+      <div><label for="year">Year</label>
+        <select id="year" name="year">{% for n, t in [('1','1st year'),('2','2nd year'),('3','3rd year'),('4','4th year')] %}<option value="{{ n }}" {% if form.year == n %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+      <div><label for="gender">Gender</label>
+        <select id="gender" name="gender">{% for n, t in [('F','Female'),('M','Male'),('O','Other')] %}<option value="{{ n }}" {% if form.gender == n %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+    </div>
+    <label for="major">Major</label>
+    <select id="major" name="major">{% for m in majors %}<option {% if form.major == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+    <p class="muted small">Only people you match with can see your email and phone.</p>
+    <button class="btn wide">Create account</button>
+    <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</main>
+{% endblock %}
