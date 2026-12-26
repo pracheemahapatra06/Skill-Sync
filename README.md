@@ -6,6 +6,9 @@ Peer skill matching for students. Flask app with a MySQL-compatible database.
 
 > **Note:** The site may take up to a minute to load if it hasn't been used recently. Please wait while it starts up.
 
+> [!IMPORTANT]
+> SkillSync was made for students of Shiv Nadar University only, so you need an `@snu.edu.in` email to register. Minor changes to the code are needed to open it to others.
+
 ## Put it online for free
 
 You need three free accounts: GitHub (code), TiDB Cloud (database) and Render (website).
